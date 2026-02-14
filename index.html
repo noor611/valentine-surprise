@@ -1,0 +1,95 @@
+<!doctype html>
+
+<html lang="en">
+
+  <head>
+
+    <meta charset="UTF-8" />
+
+    <link rel="stylesheet" href="style.css" />
+
+    <title>Valentine Letter</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta name="description" content="valentine letter !" />
+
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+
+      href="https://fonts.googleapis.com/css2?family=Aldrich&family=Pixelify+Sans:wght@400..700&display=swap"
+
+      rel="stylesheet"
+
+    />
+
+    <title>valentine letter !</title>
+
+  </head>
+
+  <body>
+    <div id="envelope-container" style="cursor: pointer;">
+      <img src="envelope.png" alt="Envelope" id="envelope" />
+      <p class="envelope-message"> for my favourite boy </p>
+    </div>
+
+    <div id="letter-container">
+      <div class="letter-window">
+        <div id="initial-state">
+          <h1 id="initial-title">i have a question..</h1>
+          <img src="cat_shy.png" class="cat" id="initial-cat" />
+        </div>
+
+        <div id="normal-state" style="display: none;">
+          <h1 id="letter-title">Will you be my Valentine? :0</h1>
+
+          <div class="image-stage" style="position: relative; height: 250px; display: flex; justify-content: center; align-items: center;">
+            <img src="cat_heart.png" class="cat" id="letter-cat" />
+            
+            <div id="image-carousel" style="display: none; position: absolute; inset: 0;">
+              <img src="funny1.jpeg" class="carousel-img">
+              <img src="funny2.jpeg" class="carousel-img">
+              <img src="funny3.jpeg" class="carousel-img">
+            </div>
+          </div>
+
+          <div class="buttons" id="letter-buttons">
+            <button type="button" class="btn yes-btn" id="yes-btn">Yes</button>
+            <div class="no-wrapper">
+              <button type="button" class="btn no-btn" id="no-btn">No</button>
+            </div>
+          </div>
+
+          <div id="final-text" class="final-text" style="display: none">
+            <strong> Happy valentine's day ♡♡♡ Im so lucky i get to have you as my valentine!!! 
+              i hope we have eachother as our valentines for yearssss to come. i love you more and more 
+              each day. you're so sweet to me, the best bf a girl could ask for.i wish i couldve celebrated 
+             this day with you :[  but koi nahi just a few more years phir we'll be going on dates and 
+             giving eachother gifts and flowers teehee. i miss you so much and i hope you'll always love me
+            as much as you do now and did in the start and i pray we always stay happy tgt and you never get
+             tired of me or find someone else, aise na maarna kabhi bhi babe please id rather get shot lol.
+              you're only mine okay? >:[ you're stuck with me now hehe
+              I'll love you always and forever meri jaan. my pretty boy.
+             Lots and lots of kisses for my valentine hehe mwahhh xoxo
+
+            </strong> 
+            <div class="signature" id="signature">-love, noor</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <audio id="bg-music" loop>
+      <source src="fade_into_you.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script> 
+</body>
+
+
+</html> 

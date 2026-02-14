@@ -1,0 +1,454 @@
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url("heart-bg.jpeg");
+    background-size: cover; /* This stretches the image to fill the screen */
+    background-position: center;
+    background-repeat: no-repeat;
+    font-family: "Pixelify Sans", sans-serif;
+    overflow: hidden; /* This keeps the heart shower from creating scrollbars */
+}
+
+
+
+/* Envelope Screen */
+
+#envelope-container {
+
+    text-align: center;
+
+    cursor:pointer;
+
+}
+
+
+
+@keyframes pulse {
+
+    0% {
+
+        transform:scale(1);
+
+    }
+
+    50% {
+
+        transform: scale(1.1);
+
+    }
+
+    100% {
+
+        transform: scale(1);
+
+    }
+
+}
+
+
+
+#envelope{
+
+    width: 440px;
+
+    max-width: 95vw;
+
+    animation: pulse 1.5s infinite;
+
+    cursor: pointer;
+
+}
+
+
+
+.envelope-message {
+
+    letter-spacing: 0.5px;
+
+    font-size: 40px;
+
+    margin-top: -45px;
+
+    margin-bottom: 0;
+
+}
+
+
+
+#letter-container{
+
+    display: none;
+
+    position:fixed;
+
+    inset: 0;
+
+    justify-content: center;
+
+    align-items: center;
+
+}
+
+
+
+.letter-window{
+
+    width: 75vw;
+
+    max-width: 760px;
+
+    aspect-ratio: 3/2;
+
+    padding: 20px 20px 0 20px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    background-image: url("window.png");
+
+    background-size: contain;
+
+    background-repeat: no-repeat;
+
+    background-position: center;
+
+    border-radius: 12px;
+
+    gap: 1px;
+
+    padding-top: 40px;
+
+
+
+    transform: scale(1.2);
+
+    opacity: 0;
+
+    transition: transform 0.6s ease, opacity 0.6s ease;
+
+}
+
+
+
+.letter-window.open {
+
+    transform: scale(1);
+
+    opacity: 1;
+
+}
+
+
+
+h1 {
+
+    font-size: 30px;
+
+    margin: 40px 0 1;
+
+}
+
+ 
+
+p {
+
+    font-size: 40px;
+
+}
+
+
+
+/* Cat */
+
+
+
+.cat {
+
+    width: 250px;
+
+    margin: 10px 0;
+
+    transition: width 0.4s ease;
+
+    background: transparent;
+
+        animation: cat-jump 1.2s infinite ease-in-out;
+
+}
+
+
+
+@keyframes cat-jump {
+
+    0% { transform: translateY(0); }
+
+    20% { transform: translateY(-18px); }
+
+    40% { transform: translateY(0); }
+
+    100% { transform: translateY(0); }
+
+}
+
+
+
+.letter-window.final .cat {
+
+    width: 180px;
+
+}
+
+
+
+/* buttons */
+
+.buttons {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 30px;
+
+    position: relative;
+
+    margin-top: 20px;
+
+}
+
+
+
+.no-wrapper{
+
+    position:relative;
+
+}
+
+
+
+.btn {
+    padding: 15px 25px;
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: 20px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s ease; /* Faster transition feels more responsive */
+    display: inline-block;
+    position: relative;
+}
+
+
+
+.yes-btn,
+
+.no-btn {
+    background-color: #fff0f0;
+    color: #ff4d6d;
+    border: 2px solid #ff4d6d;
+    min-width: 140px; /* Prevents button from being too small for messages */
+    width: auto;      /* Allows button to expand for long messages */
+    white-space: nowrap; 
+    z-index: 10;
+}
+
+
+
+.yes-btn {
+    background-color: #ff4d6d;
+    color: white;
+    z-index: 100; /* High z-index so it's always on top and clickable */
+}
+
+
+
+.no-btn {
+
+    background-color: #fff0f0;
+
+    color: #ff4d6d;
+
+    border: 2px solid #ff4d6d;
+
+    white-space: nowrap; /* Keeps text on one line */
+
+    transition: transform 0.2s ease;
+
+}
+
+
+
+.final-text{
+
+    font-size: 16px;
+
+    line-height: 1.4;
+
+    text-align: center;
+
+    display: inline-block;
+
+    padding: 10px 20px;
+
+    background-color: rgba(255,240,240,0.5);
+
+    border-radius: 12px;
+
+    margin-top: 8px;
+
+}
+
+
+
+.signature {
+
+    font-size: 18px;
+
+    text-align: right;
+
+    margin-top: 15px;
+
+    font-style: italic;
+
+    display: none;
+
+}
+
+
+
+.letter-window.final .signature {
+
+    display: block;
+
+}
+
+/* Screen Shake */
+@keyframes shake {
+  0% { transform: translate(1px, 1px) rotate(0deg); }
+  20% { transform: translate(-3px, 0px) rotate(1deg); }
+  40% { transform: translate(1px, -1px) rotate(1deg); }
+  60% { transform: translate(-1px, 1px) rotate(-1deg); }
+  100% { transform: translate(1px, -2px) rotate(-1deg); }
+}
+.shake-screen { animation: shake 0.2s infinite; }
+
+/* Heart Shower Particles */
+.heart-particle {
+    position: fixed;
+    top: -10%;
+    user-select: none;
+    pointer-events: none;
+    z-index: 100;
+    font-size: 30px;
+    animation: fall linear forwards;
+}
+@keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+
+/* Ensure signature shows up at the end */
+.letter-window.final .signature {
+    display: block !important;
+}
+
+/* Center the carousel where the buttons used to be */
+#image-carousel {
+    display: none;
+    margin: 20px auto;
+    width: 200px;
+    height: 200px;
+    position: relative;
+    justify-content: center;
+}
+
+.carousel-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 15px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: none;
+    border: 3px solid #ff4d6d;
+}
+
+.carousel-img.active {
+    display: block;
+}
+
+/* Fix the signature placement */
+.signature {
+    font-size: 18px;
+    text-align: right;
+    margin-top: 15px;
+    font-style: italic;
+    color: #ff4d6d;
+}
+
+/* Make funny images look like the cat images */
+.carousel-img {
+    width: 250px; /* Same width as your .cat class */
+    height: 250px;
+    object-fit: contain; /* Keeps them from looking squished */
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: none;
+    border-radius: 15px;
+}
+
+.carousel-img.active {
+    display: block;
+}
+
+/* --- MOBILE & FIX-IT UPDATE --- */
+@media (max-width: 600px) {
+    /* Stacks buttons so the Yes button doesn't crush the No button */
+    .buttons {
+        flex-direction: column !important;
+        gap: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Makes the window fit phone screens better */
+    .letter-window {
+        width: 90vw !important;
+        padding: 15px;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    /* Keeps text from being too huge */
+    h1 {
+        font-size: 22px !important;
+    }
+
+    /* Scales down the cat and photos so they don't hide the buttons */
+    .cat, .carousel-img {
+        width: 150px !important;
+        height: auto;
+    }
+
+    /* Shrinks the envelope so he doesn't have to scroll to click it */
+    #envelope {
+        width: 80vw !important;
+    }
+    
+    .envelope-message {
+        font-size: 20px !important;
+    }
+}
